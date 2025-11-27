@@ -1,0 +1,394 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2113.2">
+</head>
+<body>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">&lt;!DOCTYPE html&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">&lt;html lang="th"&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">&lt;head&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">    &lt;meta charset="UTF-8"&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Thonburi"><span style="font: 12.0px Helvetica">    &lt;title&gt;</span>ระบบบันทึกการละหมาด<span style="font: 12.0px Helvetica"> - </span>โรงเรียนนราสิกขาลัย<span style="font: 12.0px Helvetica">&lt;/title&gt;</span></p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px">    </p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">    &lt;!-- Google Fonts: Sarabun --&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">    &lt;link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px">    </p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">    &lt;!-- Tailwind CSS --&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">    &lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px">    </p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">    &lt;!-- SweetAlert2 --&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">    &lt;script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"&gt;&lt;/script&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px">    </p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">    &lt;!-- QR Code Scanner Library --&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">    &lt;script src="https://unpkg.com/html5-qrcode" type="text/javascript"&gt;&lt;/script&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px"><br></p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">    &lt;style&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        body {</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            font-family: 'Sarabun', sans-serif;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            background-color: #f0fdf4; /* Green-50 */</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        }</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        .sarabun-bold { font-weight: 700; }</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        .glass-panel {</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            background: rgba(255, 255, 255, 0.95);</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            backdrop-filter: blur(10px);</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            border: 1px solid rgba(22, 163, 74, 0.1);</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        }</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        /* Custom Loading Spinner */</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        .loader {</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            border: 4px solid #f3f3f3;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            border-top: 4px solid #16a34a;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            border-radius: 50%;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            width: 30px;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            height: 30px;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            animation: spin 1s linear infinite;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        }</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">    &lt;/style&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">&lt;/head&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">&lt;body class="min-h-screen flex flex-col items-center justify-start pt-4 px-4 pb-10"&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px"><br></p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">    &lt;!-- Header Logo --&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">    &lt;div class="mb-6 text-center"&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        &lt;img src="https://www.ns.ac.th/wp-content/uploads/2024/12/cropped-logo-sq.png" alt="Logo" class="w-24 h-24 mx-auto mb-2 object-contain drop-shadow-md"&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        &lt;h1 class="text-xl text-green-800 font-bold leading-tight"&gt;<span style="font: 12.0px Thonburi">ระบบบันทึกการละหมาด</span>&lt;br&gt;<span style="font: 12.0px Thonburi">นักเรียนมุสลิม</span>&lt;/h1&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        &lt;p class="text-green-600 text-sm"&gt;<span style="font: 12.0px Thonburi">โรงเรียนนราสิกขาลัย</span>&lt;/p&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">    &lt;/div&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px"><br></p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">    &lt;!-- ================= Login Section ================= --&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">    &lt;div id="loginSection" class="w-full max-w-sm glass-panel p-6 rounded-2xl shadow-lg border-t-4 border-green-600"&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        &lt;h2 class="text-2xl text-green-700 font-bold mb-4 text-center"&gt;<span style="font: 12.0px Thonburi">เข้าสู่ระบบ</span> (<span style="font: 12.0px Thonburi">ครู</span>)&lt;/h2&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px">        </p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        &lt;form id="loginForm" onsubmit="handleLogin(event)"&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            &lt;div class="mb-4"&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                &lt;label class="block text-gray-700 text-sm font-bold mb-2"&gt;<span style="font: 12.0px Thonburi">ชื่อผู้ใช้</span>&lt;/label&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                &lt;input type="text" id="username" class="shadow appearance-none border rounded w-full py-3 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-green-500" placeholder="<span style="font: 12.0px Thonburi">กรอกชื่อผู้ใช้</span>" required&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            &lt;/div&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px">            </p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            &lt;div class="mb-6 relative"&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                &lt;label class="block text-gray-700 text-sm font-bold mb-2"&gt;<span style="font: 12.0px Thonburi">รหัสผ่าน</span>&lt;/label&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                &lt;input type="password" id="password" class="shadow appearance-none border rounded w-full py-3 px-3 text-gray-700 mb-3 leading-tight focus:outline-none focus:ring-2 focus:ring-green-500" placeholder="<span style="font: 12.0px Thonburi">กรอกรหัสผ่าน</span>" required&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                &lt;button type="button" onclick="togglePassword()" class="absolute right-3 top-9 text-gray-500 focus:outline-none"&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                    &lt;svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                        &lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                        &lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                    &lt;/svg&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                &lt;/button&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            &lt;/div&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px">            </p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            &lt;button type="submit" id="btnLogin" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-4 rounded-xl focus:outline-none focus:shadow-outline transition duration-300 flex justify-center items-center shadow-md"&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                &lt;span&gt;<span style="font: 12.0px Thonburi">เข้าสู่ระบบ</span>&lt;/span&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            &lt;/button&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        &lt;/form&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">    &lt;/div&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px"><br></p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">    &lt;!-- ================= Main System Section (Hidden initially) ================= --&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">    &lt;div id="mainSystem" class="w-full max-w-md hidden"&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px">        </p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        &lt;!-- Teacher Info Card --&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        &lt;div class="bg-white rounded-xl shadow-md p-4 mb-4 border-l-4 border-green-500"&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            &lt;div class="flex justify-between items-start"&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                &lt;div&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                    &lt;p class="text-xs text-gray-500"&gt;<span style="font: 12.0px Thonburi">ครูที่ปรึกษา</span>&lt;/p&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                    &lt;p id="teacherNameDisplay" class="text-lg font-bold text-green-800"&gt;-&lt;/p&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                    &lt;p class="text-xs text-gray-500 mt-1"&gt;<span style="font: 12.0px Thonburi">ระดับชั้น</span>&lt;/p&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                    &lt;p id="teacherLevelDisplay" class="text-md text-green-700"&gt;-&lt;/p&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                &lt;/div&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                &lt;div class="text-right"&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                    &lt;p class="text-xs text-gray-500"&gt;<span style="font: 12.0px Thonburi">วันที่</span>&lt;/p&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                    &lt;p id="currentDateDisplay" class="text-sm font-bold text-gray-700"&gt;-&lt;/p&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                &lt;/div&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            &lt;/div&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        &lt;/div&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px"><br></p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        &lt;!-- Settings / Selection --&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        &lt;div class="bg-white rounded-xl shadow-md p-4 mb-4"&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            &lt;h3 class="text-green-800 font-bold mb-2"&gt;<span style="font: 12.0px Thonburi">เลือกเวลาละหมาด</span>&lt;/h3&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            &lt;div class="grid grid-cols-3 gap-2 mb-4"&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                &lt;button onclick="selectTime('<span style="font: 12.0px Thonburi">ซุฮรี</span>', this)" class="prayer-btn border border-green-600 text-green-600 py-2 rounded-lg text-sm font-bold hover:bg-green-50 transition"&gt;<span style="font: 12.0px Thonburi">ซุฮรี</span>&lt;/button&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                &lt;button onclick="selectTime('<span style="font: 12.0px Thonburi">วันศุกร์</span>', this)" class="prayer-btn border border-green-600 text-green-600 py-2 rounded-lg text-sm font-bold hover:bg-green-50 transition"&gt;<span style="font: 12.0px Thonburi">วันศุกร์</span>&lt;/button&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                &lt;button onclick="selectTime('<span style="font: 12.0px Thonburi">กิจกรรมทางศาสนา</span>', this)" class="prayer-btn border border-green-600 text-green-600 py-2 rounded-lg text-xs font-bold hover:bg-green-50 transition"&gt;<span style="font: 12.0px Thonburi">กิจกรรมทางศาสนา</span>&lt;/button&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            &lt;/div&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px"><br></p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            &lt;div id="statusContainer" class="hidden"&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                &lt;h3 class="text-green-800 font-bold mb-2"&gt;<span style="font: 12.0px Thonburi">สถานะ</span>&lt;/h3&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                &lt;div id="statusButtons" class="grid grid-cols-2 gap-2"&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                    &lt;!-- Dynamic Buttons Generated Here --&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                &lt;/div&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            &lt;/div&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        &lt;/div&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px"><br></p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        &lt;!-- Scanner Section --&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        &lt;div class="bg-white rounded-xl shadow-lg p-4 mb-6"&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">             &lt;div id="scannerConfig" class="text-center mb-4"&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                &lt;p class="text-gray-500 text-sm mb-3"&gt;<span style="font: 12.0px Thonburi">ตรวจสอบการเลือก</span> "<span style="font: 12.0px Thonburi">เวลา</span>" <span style="font: 12.0px Thonburi">และ</span> "<span style="font: 12.0px Thonburi">สถานะ</span>" <span style="font: 12.0px Thonburi">ก่อนกดสแกน</span>&lt;/p&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                &lt;button id="btnStartScan" onclick="startScanner()" disabled class="w-full bg-gray-300 text-white font-bold py-4 rounded-xl shadow-lg transition duration-300 flex items-center justify-center gap-2"&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                    &lt;svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                        &lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" /&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                    &lt;/svg&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                    Scan QR Code</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                &lt;/button&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">             &lt;/div&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px"><br></p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">             &lt;div id="reader" class="w-full rounded-lg overflow-hidden hidden"&gt;&lt;/div&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">             &lt;button id="btnStopScan" onclick="stopScanner()" class="hidden w-full mt-2 bg-red-500 text-white py-2 rounded-lg"&gt;<span style="font: 12.0px Thonburi">ปิดกล้อง</span>&lt;/button&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        &lt;/div&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px"><br></p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">    &lt;/div&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px"><br></p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">    &lt;script&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        // CONFIGURATION</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyxExXTQdfjkVxzKJk56Tcf7PFeCbPLarDR02GljCWCT0D2xVG6_DGGj1WVuFFEfbce/exec'; </p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px"><br></p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        // STATE</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        let currentUser = null;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        let selectedTime = null;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        let selectedStatus = null;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        let html5QrcodeScanner = null;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        let isScanning = false;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px"><br></p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        // Initialize</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        document.addEventListener('DOMContentLoaded', () =&gt; {</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            const date = new Date();</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            const thaiDate = date.toLocaleDateString('th-TH', { day: 'numeric', month: 'long', year: 'numeric' });</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            document.getElementById('currentDateDisplay').innerText = thaiDate;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        });</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px"><br></p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        // 1. LOGIN FUNCTION</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        function togglePassword() {</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            const pwdInput = document.getElementById('password');</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            pwdInput.type = pwdInput.type === 'password' ? 'text' : 'password';</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        }</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px"><br></p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        function handleLogin(e) {</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            e.preventDefault();</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            const user = document.getElementById('username').value;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            const pass = document.getElementById('password').value;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            const btn = document.getElementById('btnLogin');</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px"><br></p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            // UI Loading</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            btn.innerHTML = '&lt;div class="loader"&gt;&lt;/div&gt;';</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            btn.disabled = true;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px"><br></p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            // Call API</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            const url = `${SCRIPT_URL}?action=login&amp;user=${encodeURIComponent(user)}&amp;pass=${encodeURIComponent(pass)}`;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px">            </p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            fetch(url)</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                .then(response =&gt; response.json())</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                .then(data =&gt; {</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                    if (data.result === 'success') {</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                        currentUser = data;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                        showMainSystem();</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                    } else {</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                        Swal.fire({ icon: 'error', title: '<span style="font: 12.0px Thonburi">เข้าสู่ระบบไม่สำเร็จ</span>', text: '<span style="font: 12.0px Thonburi">ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง</span>' });</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                    }</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                })</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                .catch(err =&gt; {</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                    console.error(err);</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                    Swal.fire({ icon: 'error', title: '<span style="font: 12.0px Thonburi">ข้อผิดพลาด</span>', text: '<span style="font: 12.0px Thonburi">ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้</span>' });</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                })</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                .finally(() =&gt; {</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                    btn.innerHTML = '<span style="font: 12.0px Thonburi">เข้าสู่ระบบ</span>';</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                    btn.disabled = false;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                });</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        }</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px"><br></p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        function showMainSystem() {</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            document.getElementById('loginSection').classList.add('hidden');</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            document.getElementById('mainSystem').classList.remove('hidden');</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px">            </p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            // Set User Info</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            document.getElementById('teacherNameDisplay').innerText = currentUser.name;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            document.getElementById('teacherLevelDisplay').innerText = currentUser.level;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        }</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px"><br></p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        // 2. SELECTION LOGIC</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        function selectTime(time, btnElement) {</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            selectedTime = time;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            selectedStatus = null; // Reset status</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px">            </p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            // UI Update: Reset all buttons</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            document.querySelectorAll('.prayer-btn').forEach(b =&gt; {</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                b.classList.remove('bg-green-600', 'text-white');</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                b.classList.add('text-green-600', 'border-green-600');</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            });</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            // Highlight selected</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            btnElement.classList.remove('text-green-600', 'border-green-600');</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            btnElement.classList.add('bg-green-600', 'text-white');</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px"><br></p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            renderStatusButtons(time);</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            checkReadyToScan();</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        }</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px"><br></p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        function renderStatusButtons(time) {</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            const container = document.getElementById('statusContainer');</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            const btnContainer = document.getElementById('statusButtons');</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            btnContainer.innerHTML = ''; // Clear old buttons</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            container.classList.remove('hidden');</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px"><br></p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            let options = [];</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            if (time === '<span style="font: 12.0px Thonburi">ซุฮรี</span>' || time === '<span style="font: 12.0px Thonburi">วันศุกร์</span>') {</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                options = ['<span style="font: 12.0px Thonburi">ละหมาด</span>', '<span style="font: 12.0px Thonburi">ไม่ละหมาด</span>', '<span style="font: 12.0px Thonburi">มาประจำเดือน</span>', '<span style="font: 12.0px Thonburi">ลา</span>'];</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            } else if (time === '<span style="font: 12.0px Thonburi">กิจกรรมทางศาสนา</span>') {</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                options = ['<span style="font: 12.0px Thonburi">เข้าร่วม</span>', '<span style="font: 12.0px Thonburi">ไม่เข้าร่วม</span>', '<span style="font: 12.0px Thonburi">ลา</span>'];</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            }</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px"><br></p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            options.forEach(opt =&gt; {</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                const btn = document.createElement('button');</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                btn.className = 'status-btn border border-green-600 text-green-600 py-3 rounded-lg text-sm font-bold hover:bg-green-50 transition';</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                btn.innerText = opt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                btn.onclick = () =&gt; selectStatus(opt, btn);</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                btnContainer.appendChild(btn);</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            });</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        }</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px"><br></p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        function selectStatus(status, btnElement) {</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            selectedStatus = status;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px"><br></p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            // UI Update</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            document.querySelectorAll('.status-btn').forEach(b =&gt; {</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                b.classList.remove('bg-green-600', 'text-white');</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                b.classList.add('text-green-600', 'border-green-600');</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            });</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            btnElement.classList.remove('text-green-600', 'border-green-600');</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            btnElement.classList.add('bg-green-600', 'text-white');</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px"><br></p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            checkReadyToScan();</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        }</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px"><br></p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        function checkReadyToScan() {</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            const btn = document.getElementById('btnStartScan');</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            if (selectedTime &amp;&amp; selectedStatus) {</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                btn.disabled = false;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                btn.classList.remove('bg-gray-300');</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                btn.classList.add('bg-green-600', 'hover:bg-green-700', 'text-white');</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            } else {</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                btn.disabled = true;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                btn.classList.add('bg-gray-300');</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                btn.classList.remove('bg-green-600', 'hover:bg-green-700', 'text-white');</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            }</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        }</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px"><br></p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        // 3. SCANNER LOGIC</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        function startScanner() {</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            if (!selectedTime || !selectedStatus) {</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                Swal.fire('<span style="font: 12.0px Thonburi">แจ้งเตือน</span>', '<span style="font: 12.0px Thonburi">กรุณาเลือกเวลาและสถานะก่อนเริ่ม</span>', 'warning');</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                return;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            }</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px"><br></p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            document.getElementById('btnStartScan').classList.add('hidden');</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            document.getElementById('reader').classList.remove('hidden');</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            document.getElementById('btnStopScan').classList.remove('hidden');</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px"><br></p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            html5QrcodeScanner = new Html5Qrcode("reader");</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            const config = { fps: 10, qrbox: { width: 250, height: 250 } };</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px">            </p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            html5QrcodeScanner.start(</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                { facingMode: "environment" }, </p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                config, </p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                onScanSuccess, </p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                (errorMessage) =&gt; { /* ignore */ }</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            ).catch(err =&gt; {</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                Swal.fire('Error', '<span style="font: 12.0px Thonburi">ไม่สามารถเปิดกล้องได้</span>: ' + err, 'error');</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            });</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        }</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px"><br></p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        function stopScanner() {</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            if (html5QrcodeScanner) {</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                html5QrcodeScanner.stop().then(() =&gt; {</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                    html5QrcodeScanner.clear();</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                    document.getElementById('reader').classList.add('hidden');</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                    document.getElementById('btnStopScan').classList.add('hidden');</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                    document.getElementById('btnStartScan').classList.remove('hidden');</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                }).catch(err =&gt; console.log(err));</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            }</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        }</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px"><br></p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        function onScanSuccess(decodedText, decodedResult) {</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            // Pause scanner</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            html5QrcodeScanner.pause();</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px"><br></p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            // Show processing</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            Swal.fire({</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                title: '<span style="font: 12.0px Thonburi">กำลังตรวจสอบ</span>...',</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                text: `<span style="font: 12.0px Thonburi">รหัส</span>: ${decodedText}`,</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                allowOutsideClick: false,</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                didOpen: () =&gt; {</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                    Swal.showLoading();</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                }</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            });</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px"><br></p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            processStudentData(decodedText);</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        }</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px"><br></p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        function processStudentData(studentId) {</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            // 1. Search Student</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            fetch(`${SCRIPT_URL}?action=searchStudent&amp;id=${studentId}`)</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                .then(res =&gt; res.json())</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                .then(studentData =&gt; {</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                    if (studentData.result === 'success') {</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                        // Found Student -&gt; Record Data</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                        recordAttendance(studentData.data);</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                    } else {</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                        // Not Found</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                        Swal.fire({</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                            icon: 'error',</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                            title: '<span style="font: 12.0px Thonburi">ไม่พบข้อมูล</span>',</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                            text: `<span style="font: 12.0px Thonburi">รหัส</span> ${studentId} <span style="font: 12.0px Thonburi">ไม่มีในระบบ</span>`,</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                            timer: 2000,</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                            showConfirmButton: false</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                        }).then(() =&gt; html5QrcodeScanner.resume());</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                    }</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                })</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                .catch(err =&gt; {</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                    Swal.fire('Error', '<span style="font: 12.0px Thonburi">เกิดข้อผิดพลาดในการเชื่อมต่อ</span>', 'error')</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                    .then(() =&gt; html5QrcodeScanner.resume());</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                });</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        }</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px"><br></p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        function recordAttendance(student) {</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            const formData = new FormData();</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            formData.append('action', 'record');</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            formData.append('studentId', student.id);</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            formData.append('studentName', student.name);</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            formData.append('studentClass', student.class);</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            formData.append('prayerTime', selectedTime);</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            formData.append('status', selectedStatus);</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            formData.append('teacherName', currentUser.name);</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px"><br></p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            fetch(SCRIPT_URL, {</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                method: 'POST',</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                body: formData</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            })</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            .then(res =&gt; res.json())</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            .then(data =&gt; {</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                if (data.result === 'success') {</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                    Swal.fire({</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                        icon: 'success',</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                        title: '<span style="font: 12.0px Thonburi">บันทึกสำเร็จ</span>',</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                        html: `&lt;b&gt;${student.name}&lt;/b&gt;&lt;br&gt;<span style="font: 12.0px Thonburi">ชั้น</span> ${student.class}&lt;br&gt;<span style="font: 12.0px Thonburi">สถานะ</span>: ${selectedStatus}`,</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                        timer: 1500,</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                        showConfirmButton: false</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                    }).then(() =&gt; {</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                        // Auto Resume Scanning</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                        html5QrcodeScanner.resume();</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                    });</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                } else {</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                    throw new Error('Record failed');</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                }</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            })</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            .catch(err =&gt; {</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                Swal.fire('Error', '<span style="font: 12.0px Thonburi">บันทึกข้อมูลไม่สำเร็จ</span>', 'error')</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">                .then(() =&gt; html5QrcodeScanner.resume());</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">            });</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">        }</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px"><br></p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">    &lt;/script&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">&lt;/body&gt;</p>
+<p style="margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica">&lt;/html&gt;</p>
+</body>
+</html>
